@@ -24,7 +24,9 @@
             min-height: 100vh;
         }
 
-        /* Barre de contrôle discrète au-dessus du tableau */
+        /* =========================================================
+           VUE ORDINATEUR / VIDÉOPROJECTEUR (Écran > 768px)
+           ========================================================= */
         .top-utility-bar {
             max-width: 1360px;
             margin: 0 auto 0.8rem auto;
@@ -75,81 +77,18 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.06);
         }
 
-        /* Panneau de saisie (pupitre des joueurs) */
-        .input-deck {
-            max-width: 1360px;
-            margin: 0 auto 1.4rem auto;
-            background: #ffffff;
-            border: 2px solid #c9c5bc;
-            border-radius: 12px;
-            padding: 1rem 1.2rem;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 200px 230px 1fr auto;
-            gap: 0.85rem;
-            align-items: end;
-        }
-
-        @media (max-width: 900px) {
-            .form-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .form-group-text, .btn-submit {
-                grid-column: 1 / -1;
-            }
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 0.3rem;
-            color: #444;
-        }
-
-        select, input[type="text"] {
-            width: 100%;
-            padding: 0.65rem 0.8rem;
-            border: 2px solid #d4d0c8;
-            border-radius: 8px;
-            font-family: 'Open Sans', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #222;
-            background-color: #faf9f6;
-        }
-
-        select:focus, input[type="text"]:focus {
-            outline: none;
-            border-color: #264653;
-            background-color: #ffffff;
-        }
-
-        .btn-submit {
-            background-color: #264653;
-            color: #ffffff;
-            border: none;
-            padding: 0.72rem 1.5rem;
-            border-radius: 8px;
-            font-family: 'Permanent Marker', cursive;
-            font-size: 1.05rem;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: transform 0.1s, background 0.2s;
-        }
-
-        .btn-submit:hover {
-            background-color: #1d3540;
-            transform: translateY(-1px);
+        /* Masqué sur ordinateur : seul le tableau Velleda est affiché */
+        .mobile-controller {
+            display: none;
         }
 
         /* =========================================================
            LE TABLEAU BLANC VELLEDA (EXTENSIBLE VERTICALEMENT)
            ========================================================= */
+        .whiteboard-wrapper {
+            display: block;
+        }
+
         .whiteboard-frame {
             max-width: 1360px;
             margin: 0 auto;
@@ -165,7 +104,6 @@
             transition: all 0.3s ease;
         }
 
-        /* Coins métalliques du cadre Velleda */
         .whiteboard-frame::before {
             content: "";
             position: absolute;
@@ -300,11 +238,8 @@
                 grid-template-columns: repeat(2, 1fr);
                 row-gap: 2rem;
             }
-        }
-
-        @media (max-width: 620px) {
-            .wb-columns {
-                grid-template-columns: 1fr;
+            .wb-col:nth-child(2) {
+                border-right: none;
             }
         }
 
@@ -314,7 +249,6 @@
             position: relative;
         }
 
-        /* Traits verticaux irréguliers façon feutre Velleda entre les colonnes */
         .wb-col:not(:last-child) {
             border-right: 3px solid #3a3d40;
             border-image: linear-gradient(
@@ -326,20 +260,6 @@
             ) 1;
         }
 
-        @media (max-width: 1050px) {
-            .wb-col:nth-child(2) {
-                border-right: none;
-            }
-        }
-
-        @media (max-width: 620px) {
-            .wb-col:not(:last-child) {
-                border-right: none;
-                border-bottom: 3px solid #3a3d40;
-            }
-        }
-
-        /* Titres manuscrits de chaque colonne au feutre de couleur */
         .wb-col-header {
             text-align: center;
             margin-bottom: 1.4rem;
@@ -389,7 +309,6 @@
             line-height: 1.15;
             color: #1c1c1c;
             word-break: break-word;
-            /* Effet papier collé avec ombre réaliste en bas */
             box-shadow:
                 0 1px 2px rgba(0, 0, 0, 0.12),
                 2px 6px 10px rgba(0, 0, 0, 0.18);
@@ -398,7 +317,6 @@
             transition: transform 0.2s ease, z-index 0s;
         }
 
-        /* Bande légèrement plus foncée en haut (zone adhésive du post-it) */
         .postit::before {
             content: "";
             position: absolute;
@@ -415,7 +333,6 @@
             z-index: 10;
         }
 
-        /* Couleurs fluo des 3 équipes */
         .postit-jaune {
             background: linear-gradient(165deg, #fff76b 0%, #fff038 100%);
         }
@@ -438,7 +355,6 @@
             }
         }
 
-        /* Zone basse : bouton de réinitialisation uniquement */
         .footer-controls {
             max-width: 1360px;
             margin: 2.2rem auto 0 auto;
@@ -463,29 +379,143 @@
             background: #c84b31;
             color: #ffffff;
         }
+
+        /* =========================================================
+           VUE SMARTPHONE PARTICIPANTS (Écran <= 768px)
+           ========================================================= */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.9rem 2rem 0.9rem;
+                background-color: #f4f2ec;
+            }
+
+            /* On masque le tableau Velleda et les barres formateur sur mobile */
+            .top-utility-bar,
+            .whiteboard-wrapper,
+            .footer-controls {
+                display: none !important;
+            }
+
+            /* On affiche uniquement l'interface épurée smartphone */
+            .mobile-controller {
+                display: block;
+                max-width: 480px;
+                margin: 0 auto;
+                background: #ffffff;
+                border: 2px solid #d4d0c8;
+                border-radius: 16px;
+                padding: 1.5rem 1.25rem;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            }
+
+            .mobile-title {
+                font-family: 'Permanent Marker', cursive;
+                font-size: 1.65rem;
+                color: #1f3240;
+                text-align: center;
+                line-height: 1.2;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.9rem;
+                border-bottom: 2px dashed #dcd8cf;
+            }
+
+            .mobile-field {
+                margin-bottom: 1.25rem;
+            }
+
+            .mobile-field label {
+                display: block;
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #264653;
+                margin-bottom: 0.45rem;
+                line-height: 1.35;
+            }
+
+            .mobile-field select,
+            .mobile-field input[type="text"] {
+                width: 100%;
+                padding: 0.85rem 0.9rem;
+                border: 2px solid #cfc9be;
+                border-radius: 10px;
+                font-family: 'Open Sans', sans-serif;
+                font-size: 1rem;
+                font-weight: 600;
+                color: #222;
+                background-color: #faf9f6;
+            }
+
+            .mobile-field select:focus,
+            .mobile-field input[type="text"]:focus {
+                outline: none;
+                border-color: #264653;
+                background-color: #ffffff;
+            }
+
+            .btn-mobile-submit {
+                width: 100%;
+                margin-top: 0.4rem;
+                background-color: #264653;
+                color: #ffffff;
+                border: none;
+                padding: 0.95rem 1.5rem;
+                border-radius: 10px;
+                font-family: 'Permanent Marker', cursive;
+                font-size: 1.25rem;
+                letter-spacing: 0.8px;
+                cursor: pointer;
+                box-shadow: 0 4px 12px rgba(38, 70, 83, 0.25);
+                transition: transform 0.1s, background 0.2s;
+            }
+
+            .btn-mobile-submit:active {
+                transform: scale(0.98);
+            }
+
+            .mobile-toast {
+                margin-top: 1rem;
+                padding: 0.7rem;
+                border-radius: 8px;
+                background-color: #e6f7ed;
+                color: #1e6b3c;
+                font-weight: 700;
+                font-size: 0.9rem;
+                text-align: center;
+                opacity: 0;
+                transition: opacity 0.25s ease;
+            }
+
+            .mobile-toast.show {
+                opacity: 1;
+            }
+        }
     </style>
 </head>
 <body>
 
-<!-- Barre supérieure discrète -->
-<div class="top-utility-bar">
-    <div class="live-status"><span class="dot-live"></span> Tableau blanc synchronisé en direct</div>
-    <button id="toggleSound" class="btn-sound" title="Activer ou couper le son à l'arrivée d'un post-it">🔔 Son : Activé</button>
-</div>
+<!-- =========================================================
+     INTERFACE SMARTPHONE PARTICIPANTS (Visible <= 768px)
+     ========================================================= -->
+<section class="mobile-controller">
+    <h1 class="mobile-title">DÉCODEZ LES VIDÉOS SOCIALES</h1>
 
-<!-- Pupitre de saisie des équipes -->
-<section class="input-deck">
-    <form id="ideaForm" class="form-grid">
-        <div class="form-group">
-            <label for="teamSelect">1. Votre couleur d'équipe</label>
+    <form id="ideaForm">
+        <div class="mobile-field">
+            <label for="teamSelect">1 : Indiquez la couleur que le formateur a attribuée à votre équipe</label>
             <select id="teamSelect" required>
                 <option value="jaune">🟨 Équipe Jaune fluo</option>
                 <option value="verte">🟩 Équipe Verte fluo</option>
                 <option value="bleue">🟦 Équipe Bleue fluo</option>
             </select>
         </div>
-        <div class="form-group">
-            <label for="categorySelect">2. Colonne thématique</label>
+
+        <div class="mobile-field">
+            <label for="ideaInput">2 : Formulez votre idée de "code" (en quelques mots)</label>
+            <input type="text" id="ideaInput" placeholder="Ex : Hook en moins de 3 secondes..." maxlength="75" required>
+        </div>
+
+        <div class="mobile-field">
+            <label for="categorySelect">3 : Choisissez dans quelle colonne thématique partager votre idée</label>
             <select id="categorySelect" required>
                 <option value="rythme">Durée & Rythme</option>
                 <option value="cadre">Cadre & Composition</option>
@@ -493,72 +523,80 @@
                 <option value="son">Son & Mixage</option>
             </select>
         </div>
-        <div class="form-group form-group-text">
-            <label for="ideaInput">3. Votre idée de "code" (en quelques mots)</label>
-            <input type="text" id="ideaInput" placeholder="Ex : Hook en moins de 3 sec, sous-titres gros et colorés..." maxlength="75" required>
-        </div>
-        <button type="submit" class="btn-submit">Publier</button>
+
+        <button type="submit" class="btn-mobile-submit">Publier</button>
     </form>
+
+    <div id="mobileToast" class="mobile-toast">✅ Post-it collé sur le tableau !</div>
 </section>
 
-<!-- LE TABLEAU BLANC VELLEDA -->
-<div class="whiteboard-frame">
-    <div class="wb-header">
-        <div class="wb-title-block">
-            <h1 class="wb-title">DÉCODEZ LES VIDÉOS SOCIALES</h1>
-            <p class="wb-instructions">
-                En binôme, réfléchissez aux caractéristiques (aux "codes") des vidéos sur les réseaux sociaux.<br>
-                Chaque fois que vous identifiez un "code", <strong>1)</strong> formulez-le en quelques mots, <strong>2)</strong> indiquez à quelle colonne (thématique) il correspond, <strong>3)</strong> touchez <strong>Publier</strong> pour l'afficher sur le tableau collaboratif.<br>
-                Chaque équipe joue à tour de rôle. On arrête quand on n'a plus de codes à partager.
-            </p>
-        </div>
-
-        <div class="wb-teams-legend">
-            <h3>ÉQUIPES :</h3>
-            <div class="legend-item"><span class="legend-swatch swatch-jaune"></span> Équipe Jaune</div>
-            <div class="legend-item"><span class="legend-swatch swatch-verte"></span> Équipe Verte</div>
-            <div class="legend-item"><span class="legend-swatch swatch-bleue"></span> Équipe Bleue</div>
-        </div>
-    </div>
-
-    <!-- 4 Colonnes tracées au feutre -->
-    <main class="wb-columns">
-        <div class="wb-col col-rythme">
-            <div class="wb-col-header">
-                <h2>DURÉE & RYTHME</h2>
-            </div>
-            <div class="postit-wall" id="list-rythme"></div>
-        </div>
-
-        <div class="wb-col col-cadre">
-            <div class="wb-col-header">
-                <h2>CADRE & COMPOSITION</h2>
-            </div>
-            <div class="postit-wall" id="list-cadre"></div>
-        </div>
-
-        <div class="wb-col col-habillage">
-            <div class="wb-col-header">
-                <h2>HABILLAGE & TEXTE</h2>
-            </div>
-            <div class="postit-wall" id="list-habillage"></div>
-        </div>
-
-        <div class="wb-col col-son">
-            <div class="wb-col-header">
-                <h2>SON & MIXAGE</h2>
-            </div>
-            <div class="postit-wall" id="list-son"></div>
-        </div>
-    </main>
+<!-- =========================================================
+     INTERFACE ORDINATEUR / TABLEAU VELLEDA (Visible > 768px)
+     ========================================================= -->
+<div class="top-utility-bar">
+    <div class="live-status"><span class="dot-live"></span> Tableau blanc synchronisé en direct</div>
+    <button id="toggleSound" class="btn-sound" title="Activer ou couper le son à l'arrivée d'un post-it">🔔 Son : Activé</button>
 </div>
 
-<!-- Porte-marqueurs sous le tableau blanc -->
-<div class="marker-tray">
-    <div class="velleda-pen pen-black"></div>
-    <div class="velleda-pen pen-blue"></div>
-    <div class="velleda-pen pen-green"></div>
-    <div class="velleda-pen pen-red"></div>
+<div class="whiteboard-wrapper">
+    <div class="whiteboard-frame">
+        <div class="wb-header">
+            <div class="wb-title-block">
+                <h1 class="wb-title">DÉCODEZ LES VIDÉOS SOCIALES</h1>
+                <p class="wb-instructions">
+                    En binôme, réfléchissez aux caractéristiques (aux "codes") des vidéos sur les réseaux sociaux.<br>
+                    Chaque fois que vous identifiez un "code", <strong>1)</strong> formulez-le en quelques mots, <strong>2)</strong> indiquez à quelle colonne (thématique) il correspond, <strong>3)</strong> touchez <strong>Publier</strong> pour l'afficher sur le tableau collaboratif.<br>
+                    Chaque équipe joue à tour de rôle. On arrête quand on n'a plus de codes à partager.
+                </p>
+            </div>
+
+            <div class="wb-teams-legend">
+                <h3>ÉQUIPES :</h3>
+                <div class="legend-item"><span class="legend-swatch swatch-jaune"></span> Équipe Jaune</div>
+                <div class="legend-item"><span class="legend-swatch swatch-verte"></span> Équipe Verte</div>
+                <div class="legend-item"><span class="legend-swatch swatch-bleue"></span> Équipe Bleue</div>
+            </div>
+        </div>
+
+        <!-- 4 Colonnes tracées au feutre -->
+        <main class="wb-columns">
+            <div class="wb-col col-rythme">
+                <div class="wb-col-header">
+                    <h2>DURÉE & RYTHME</h2>
+                </div>
+                <div class="postit-wall" id="list-rythme"></div>
+            </div>
+
+            <div class="wb-col col-cadre">
+                <div class="wb-col-header">
+                    <h2>CADRE & COMPOSITION</h2>
+                </div>
+                <div class="postit-wall" id="list-cadre"></div>
+            </div>
+
+            <div class="wb-col col-habillage">
+                <div class="wb-col-header">
+                    <h2>HABILLAGE & TEXTE</h2>
+                </div>
+                <div class="postit-wall" id="list-habillage"></div>
+            </div>
+
+            <div class="wb-col col-son">
+                <div class="wb-col-header">
+                    <h2>SON & MIXAGE</h2>
+                </div>
+                <div class="postit-wall" id="list-son"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Porte-marqueurs sous le tableau blanc -->
+    <div class="marker-tray">
+        <div class="velleda-pen pen-black"></div>
+        <div class="velleda-pen pen-blue"></div>
+        <div class="velleda-pen pen-green"></div>
+        <div class="velleda-pen pen-red"></div>
+    </div>
 </div>
 
 <!-- Bouton de réinitialisation tout en bas -->
@@ -585,12 +623,12 @@
     const db = firebase.database();
     const ideasRef = db.ref('atelier_f3_916/ideas');
 
-    // Gestion du son à l'arrivée d'un post-it
+    // Gestion du son à l'arrivée d'un post-it (ordinateur uniquement)
     let soundEnabled = true;
     let isInitialLoad = true;
 
     function playPopSound() {
-        if (!soundEnabled) return;
+        if (!soundEnabled || window.innerWidth <= 768) return;
         try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
             const osc = ctx.createOscillator();
@@ -612,7 +650,7 @@
         e.target.textContent = soundEnabled ? '🔔 Son : Activé' : '🔕 Son : Coupé';
     });
 
-    // Mémoriser la couleur d'équipe choisie par l'appareil
+    // Mémoriser la couleur d'équipe choisie par le smartphone
     const teamSelect = document.getElementById('teamSelect');
     const savedTeam = localStorage.getItem('f3_team_color');
     if (savedTeam && ['jaune', 'verte', 'bleue'].includes(savedTeam)) {
@@ -622,7 +660,7 @@
         localStorage.setItem('f3_team_color', teamSelect.value);
     });
 
-    // Calcul d'une inclinaison aléatoire mais stable par post-it (-3.5° à +3.5°)
+    // Inclinaison aléatoire mais stable par post-it (-3.5° à +3.5°)
     function getTiltAngle(id) {
         let hash = 0;
         for (let i = 0; i < id.length; i++) {
@@ -632,7 +670,6 @@
         return angle === 0 ? 1.2 : angle;
     }
 
-    // Normalisation de la couleur (compatibilité si anciennes données présentes)
     function normalizeColor(team) {
         if (team === 'jaune' || team === 'verte' || team === 'bleue') return team;
         if (team && team.includes('1')) return 'jaune';
@@ -640,7 +677,7 @@
         return 'bleue';
     }
 
-    // Envoi d'un nouveau post-it
+    // Envoi d'un nouveau post-it depuis le smartphone
     document.getElementById('ideaForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const text = document.getElementById('ideaInput').value.trim();
@@ -654,7 +691,11 @@
         });
 
         document.getElementById('ideaInput').value = '';
-        document.getElementById('ideaInput').focus();
+
+        // Confirmation visuelle sur smartphone
+        const toast = document.getElementById('mobileToast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
     });
 
     // Affichage en temps réel sur le tableau Velleda
@@ -670,7 +711,6 @@
         });
 
         categories.forEach(cat => {
-            // Affichage chronologique (de haut en bas au fur et à mesure que les équipes collent)
             grouped[cat].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
             const listEl = document.getElementById(`list-${cat}`);
